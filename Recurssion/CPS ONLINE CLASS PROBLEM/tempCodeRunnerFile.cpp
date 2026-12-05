@@ -1,23 +1,16 @@
-#include <bits/stdc++.h>
+#include<bits/stdc++.h>
 using namespace std;
-const int mx = 1e5;
-int memo[mx];
-int mark[mx];
-int fibo(int n)
-{
-    if (n == 1 || n == 0)return n;
-        
-    if (mark[n] == 1)return memo[n];
-    
-    int result = fibo(n-1)+fibo(n-2);
-    memo[n] = result;
-    mark[n] = 1;
-    return result;
+int power(int a,int b){
+       if(b==0)return 1;
+       if(b%2==0){
+        int x = power(a,b/2);
+        return x*x;
+       }
+    return a*power(a,b-1);
 }
-int main()
-{
+int main(){
+    int a,b;
+    cin>>a>>b;
+    cout<<power(a,b)<<endl;
 
-    int n;
-    cin >> n;
-    cout << fibo(n) << endl;
 }
