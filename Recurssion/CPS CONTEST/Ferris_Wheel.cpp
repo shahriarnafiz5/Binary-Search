@@ -42,19 +42,21 @@ void Ami_Nafiz()
     ll count = 0;
     huge sum = 0;
     ll ans = 0;
-    for(int i=0;i<n;i++){
-        if(sum+a[i]<=mx && count<2){
-            sum+=a[i];
-            count++;
+    ll l=0;
+    ll r = n-1;
+    while(l<=r){
+        if(a[l]+a[r]<=mx){
+            ans++;
+            l++;
+            r--;
         }
         else{
             ans++;
-            count=1;
-            sum = a[i];
+            r--;
         }
     }
-    if(sum<=mx)ans++;
     cout<<ans<<endl;
+    
     
 }
 

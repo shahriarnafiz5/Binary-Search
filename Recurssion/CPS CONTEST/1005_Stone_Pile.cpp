@@ -4,10 +4,13 @@ using namespace std;
 using ll = long long;
 ll n;
 vector<ll>weight;
-ll solve(ll index){
-    if(index==n-1) return 0;
+ll solve(ll index,ll left,ll right){
+    if(index==n) return 1e9;
     ll ans = LLONG_MAX;
-    ans = min(ans,abs(weight[index]-weight[index+1]));
+  
+    ll first  = solve(index+1,weight[index]+left,right);
+    ll second = solve(index+1,left,weight[index]+right);
+    ans = min(ans,abs(first-second));
     return ans;
 }
 void Ami_Nafiz()
@@ -18,14 +21,14 @@ void Ami_Nafiz()
         cin>>x;
         weight.push_back(x);
     }
-    cout<<solve(0)<<endl;
+    cout<<solve(0,0,0)<<endl;
     
 }
 
 int main()
 {
     
-        Ami_Nafiz();
+    Ami_Nafiz();
     
     return 0;
 }
