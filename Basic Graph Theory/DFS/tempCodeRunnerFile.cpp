@@ -1,25 +1,26 @@
-#include <bits/stdc++.h>
+#include<bits/stdc++.h>
 using namespace std;
-int nodes, edges;
-void dfs(int node,int parent,vector<vector<int>>&tree){
-    cout<<node<<" ";
-       for(int i=1;i<=nodes;i++){
-          if(tree[node][i]==1 && i!=parent)dfs(i,node,tree);
-       }
-}
-int main()
-{
+bool loop = false;
+void dfs(int node,int parent,vector<int>graph[],vector<int>&isVisited){
+    isVisited[node] = 1;
     
-    cin >> nodes >> edges;
-    //int tree[nodes + 1][nodes + 1];
-    vector<vector<int>> tree(nodes+1, vector<int>(nodes+1));
-    for (int i = 1; i <= edges; i++)
-    {
-        int u, v;
-        cin >> u >> v;
-        tree[u][v] = 1;
-        tree[v][u] = 1;
+ for(auto child : graph[node]){
+          if(!isVisited[child])dfs(child,node,graph,isVisited);
+          if(isVisited[child] && child!=parent)loop = true;
+ }
+}
+int main(){
+    int nodes,edges;
+    cin>>nodes>>edges;
+    vector<int>isVisited(nodes+1,0);
+    vector<int>graph[nodes+1];
+    for(int i=1;i<=edges;i++){
+        int u,v;
+        cin>>u>>v;
+        graph[u].push_back(v);
+        graph[v].push_back(u);
     }
-
-    dfs(1,-1,tree);
+    dfs(8,-1,graph,isVisited);
+    if(loop)cout<<"YES! There is a loop inside this graph"<<endl;
+    else cout<<"There is no graph"<<endl;
 }

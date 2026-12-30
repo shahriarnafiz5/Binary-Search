@@ -1,5 +1,6 @@
 #include<bits/stdc++.h>
 using namespace std;
+//In this code we are learning that how to check number of total connected components in a graph
 void dfs(int node,vector<int>graph[],vector<int>&isVisited){
     isVisited[node]=1;
     for(auto child : graph[node]){
